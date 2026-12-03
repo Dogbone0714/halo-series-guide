@@ -1,0 +1,18 @@
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: series-guide-post-annotation
+spec:
+  targetRef:
+    group: content.halo.run
+    kind: Post
+  formSchema:
+    - $formkit: text
+      name: "series-guide.halo.run/series"
+      label: "系列名稱"
+      help: "同一系列的文章請填完全相同的名稱，例如：特殊選才經驗傳承談"
+    - $formkit: text
+      name: "series-guide.halo.run/order"
+      label: "集數"
+      validation: "matches:/^\\d+(\\.\\d+)?$/"
+      help: "數字，例如 1、2、3；番外可用 1.5。未填寫時依發佈時間排序"

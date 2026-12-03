@@ -1,0 +1,31 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: series-guide-settings
+spec:
+  forms:
+    - group: basic
+      label: 基本設定
+      formSchema:
+        - $formkit: checkbox
+          name: showTopToc
+          label: 在文章開頭顯示系列目錄
+          value: true
+        - $formkit: checkbox
+          name: collapseToc
+          label: 系列目錄預設收合
+          value: false
+        - $formkit: checkbox
+          name: showBottomNav
+          label: 在文章結尾顯示上一集／下一集
+          value: true
+        - $formkit: checkbox
+          name: enableProgress
+          label: 啟用閱讀進度（存在讀者的瀏覽器）
+          value: true
+        - $formkit: text
+          name: overviewUrl
+          label: 系列總覽頁網址
+          placeholder: /sta
+          help: 選填。填寫後，系列目錄會出現「查看所有系列」連結。
+          value: ""

@@ -1,0 +1,15 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-series-guide-public
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "Series Guide"
+    rbac.authorization.halo.run/display-name: "系列文導覽公開 API"
+rules:
+  - apiGroups: [ "api.series-guide.halo.run" ]
+    resources: [ "series" ]
+    verbs: [ "get", "list" ]

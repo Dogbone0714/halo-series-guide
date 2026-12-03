@@ -1,0 +1,21 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: series-guide
+spec:
+  enabled: true
+  requires: ">=2.20.0"
+  author:
+    name: Dogbone0714
+    website: https://github.com/Dogbone0714
+  homepage: https://github.com/Dogbone0714/halo-series-guide
+  repo: https://github.com/Dogbone0714/halo-series-guide
+  issues: https://github.com/Dogbone0714/halo-series-guide/issues
+  displayName: "系列文導覽"
+  description: "用文章 metadata 定義「系列名稱 + 集數」，自動在文章頭尾產生系列目錄與上一集／下一集，並提供閱讀進度與系列總覽短代碼。"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/Dogbone0714/halo-series-guide/blob/main/LICENSE"
+  settingName: series-guide-settings
+  configMapName: series-guide-configmap
+  version: ${version}
