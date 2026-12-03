@@ -11,6 +11,7 @@ spec:
   homepage: https://github.com/Dogbone0714/halo-series-guide
   repo: https://github.com/Dogbone0714/halo-series-guide
   issues: https://github.com/Dogbone0714/halo-series-guide/issues
+  logo: logo.png
   displayName: "系列文導覽"
   description: "用文章 metadata 定義「系列名稱 + 集數」，自動在文章頭尾產生系列目錄與上一集／下一集，並提供閱讀進度與系列總覽短代碼。"
   license:
