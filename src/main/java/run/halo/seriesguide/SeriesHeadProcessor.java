@@ -23,7 +23,7 @@ public class SeriesHeadProcessor implements TemplateHeadProcessor {
     @Override
     public Mono<Void> process(ITemplateContext context, IModel model,
                               IElementModelStructureHandler structureHandler) {
-        var base = "/plugins/" + pluginContext.getName() + "/assets/";
+        var base = "/plugins/" + pluginContext.getName() + "/assets/static/";
         var version = SeriesRenderer.escape(pluginContext.getVersion());
         var html = """
             <!-- series-guide start -->

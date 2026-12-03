@@ -24,8 +24,8 @@ public final class SeriesRenderer {
             .append(config.isCollapseToc() ? "" : " open")
             .append('>');
         sb.append("<summary class=\"sg-summary\">")
-            .append("<span class=\"sg-badge\">系列文</span>")
-            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong>");
+            .append("<span class=\"sg-badge\">系列文</span> ")
+            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong> ");
         if (index >= 0) {
             sb.append("<span class=\"sg-pos\">第 ").append(index + 1)
                 .append(" / ").append(series.total()).append(" 集</span>");
@@ -59,33 +59,37 @@ public final class SeriesRenderer {
         sb.append("<nav class=\"sg-box sg-nav\"")
             .append(dataAttrs(series, currentPost, config))
             .append(" data-sg-end=\"true\">");
-        sb.append("<div class=\"sg-nav-head\"><span class=\"sg-badge\">系列文</span>")
-            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong>")
+        sb.append("<div class=\"sg-nav-head\"><span class=\"sg-badge\">系列文</span> ")
+            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong> ")
             .append("<span class=\"sg-pos\">第 ").append(index + 1).append(" / ")
             .append(series.total()).append(" 集</span>")
             .append("<span class=\"sg-progress-text\"></span></div>");
         appendProgressBar(sb);
         sb.append("<div class=\"sg-nav-links\">");
         if (prev != null) {
-            sb.append("<a class=\"sg-nav-link sg-prev\" href=\"").append(escape(href(prev)))
-                .append("\"><span class=\"sg-nav-dir\">← 上一集</span><span class=\"sg-nav-title\">")
-                .append(escape(prev.title())).append("</span></a>");
+            sb.append("<div class=\"sg-nav-cell\"><a class=\"sg-nav-link sg-prev\" href=\"")
+                .append(escape(href(prev)))
+                .append("\"><span class=\"sg-nav-dir\">← 上一集</span><br class=\"sg-br\">")
+                .append("<span class=\"sg-nav-title\">")
+                .append(escape(prev.title())).append("</span></a></div>");
         } else {
-            sb.append("<span class=\"sg-nav-link sg-prev sg-disabled\">")
-                .append("<span class=\"sg-nav-dir\">← 上一集</span>")
-                .append("<span class=\"sg-nav-title\">這是第一集</span></span>");
+            sb.append("<div class=\"sg-nav-cell\"><span class=\"sg-nav-link sg-prev sg-disabled\">")
+                .append("<span class=\"sg-nav-dir\">← 上一集</span><br class=\"sg-br\">")
+                .append("<span class=\"sg-nav-title\">這是第一集</span></span></div>");
         }
         if (next != null) {
-            sb.append("<a class=\"sg-nav-link sg-next\" href=\"").append(escape(href(next)))
-                .append("\"><span class=\"sg-nav-dir\">下一集 →</span><span class=\"sg-nav-title\">")
-                .append(escape(next.title())).append("</span></a>");
+            sb.append("<div class=\"sg-nav-cell\"><a class=\"sg-nav-link sg-next\" href=\"")
+                .append(escape(href(next)))
+                .append("\"><span class=\"sg-nav-dir\">下一集 →</span><br class=\"sg-br\">")
+                .append("<span class=\"sg-nav-title\">")
+                .append(escape(next.title())).append("</span></a></div>");
         } else {
-            sb.append("<span class=\"sg-nav-link sg-next sg-disabled\">")
-                .append("<span class=\"sg-nav-dir\">下一集 →</span>")
-                .append("<span class=\"sg-nav-title\">已經是最新一集</span></span>");
+            sb.append("<div class=\"sg-nav-cell\"><span class=\"sg-nav-link sg-next sg-disabled\">")
+                .append("<span class=\"sg-nav-dir\">下一集 →</span><br class=\"sg-br\">")
+                .append("<span class=\"sg-nav-title\">已經是最新一集</span></span></div>");
         }
         sb.append("</div>");
-        sb.append("<div class=\"sg-footer\">");
+        sb.append("<div class=\"sg-footer\" style=\"margin-top:.6em\">");
         if (config.isShowTopToc()) {
             sb.append("<a class=\"sg-toc-link\" href=\"#sg-toc\">↑ 回到系列目錄</a>");
         }
@@ -106,8 +110,8 @@ public final class SeriesRenderer {
         sb.append("<section class=\"sg-box sg-overview\"")
             .append(dataAttrs(series, null, config))
             .append('>');
-        sb.append("<div class=\"sg-nav-head\"><span class=\"sg-badge\">系列文</span>")
-            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong>")
+        sb.append("<div class=\"sg-nav-head\"><span class=\"sg-badge\">系列文</span> ")
+            .append("<strong class=\"sg-title\">").append(escape(series.name())).append("</strong> ")
             .append("<span class=\"sg-pos\">共 ").append(series.total()).append(" 集</span>")
             .append("<span class=\"sg-progress-text\"></span></div>");
         appendProgressBar(sb);
@@ -139,12 +143,12 @@ public final class SeriesRenderer {
     }
 
     private static void appendList(StringBuilder sb, SeriesInfo series, String currentPost) {
-        sb.append("<ol class=\"sg-list\">");
+        sb.append("<ul class=\"sg-list\">");
         for (var item : series.items()) {
             boolean current = item.name().equals(currentPost);
             sb.append("<li class=\"sg-item").append(current ? " sg-current" : "")
                 .append("\" data-sg-post=\"").append(escape(item.name())).append("\">")
-                .append("<span class=\"sg-ep\">").append(item.episode()).append("</span>");
+                .append("<span class=\"sg-ep\">").append(item.episode()).append(".</span> ");
             if (current) {
                 sb.append("<span class=\"sg-link\" aria-current=\"page\">")
                     .append(escape(item.title())).append("</span>");
@@ -155,7 +159,7 @@ public final class SeriesRenderer {
             sb.append("<span class=\"sg-read-mark\" title=\"已讀\"></span>");
             sb.append("</li>");
         }
-        sb.append("</ol>");
+        sb.append("</ul>");
     }
 
     private static String dataAttrs(SeriesInfo series, String currentPost,
