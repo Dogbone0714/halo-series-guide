@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import run.halo.app.core.extension.content.Post;
 import run.halo.app.extension.ReactiveExtensionClient;
@@ -49,6 +50,25 @@ public class SeriesService {
             .collectList()
             .map(SeriesService::group)
             .doOnNext(map -> snapshot = new Snapshot(Instant.now(), map));
+    }
+
+    /**
+     * 清除快取（文章的系列設定被修改後呼叫）。
+     */
+    public void invalidate() {
+        snapshot = null;
+    }
+
+    /**
+     * 列出所有設定了系列的文章，包含草稿、私密與未公開文章（不含回收桶）。
+     * 僅供後台管理（例如 MCP 工具）使用，不做快取。
+     */
+    public Flux<Post> listAllSeriesPosts() {
+        return client.list(Post.class, post -> post.getSpec() != null
+            && post.getMetadata() != null
+            && seriesNameOf(post) != null
+            && !post.isDeleted()
+            && post.getMetadata().getDeletionTimestamp() == null, null);
     }
 
     public Mono<SeriesInfo> find(String seriesName) {
@@ -109,7 +129,7 @@ public class SeriesService {
         }
     }
 
-    static Map<String, SeriesInfo> group(List<Post> posts) {
+    public static Map<String, SeriesInfo> group(List<Post> posts) {
         Map<String, List<SeriesItem>> grouped = new LinkedHashMap<>();
         for (var post : posts) {
             var seriesName = seriesNameOf(post);
