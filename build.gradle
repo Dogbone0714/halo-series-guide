@@ -9,10 +9,14 @@ repositories {
 }
 
 dependencies {
-    implementation platform('run.halo.tools.platform:plugin:2.20.20')
+    implementation platform('run.halo.tools.platform:plugin:2.26.0')
     compileOnly 'run.halo.app:api'
+    // Halo MCP Server 外掛的工具擴充 API：只在編譯期使用，執行時由 MCP Server 外掛提供
+    compileOnly 'run.halo.mcpserver:api:1.3.0'
 
     testImplementation 'run.halo.app:api'
+    testCompileOnly 'run.halo.mcpserver:api:1.3.0'
+    testRuntimeOnly 'run.halo.mcpserver:api:1.3.0'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'io.projectreactor:reactor-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

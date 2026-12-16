@@ -20,9 +20,9 @@ import run.halo.app.core.extension.content.Post;
 import run.halo.app.extension.Metadata;
 import run.halo.app.extension.ReactiveExtensionClient;
 
-class SeriesGuideTest {
+public class SeriesGuideTest {
 
-    static Post post(String name, String title, String series, String order, long publishSec) {
+    public static Post post(String name, String title, String series, String order, long publishSec) {
         var post = new Post();
         var metadata = new Metadata();
         metadata.setName(name);

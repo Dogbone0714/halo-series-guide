@@ -4,7 +4,10 @@ metadata:
   name: series-guide
 spec:
   enabled: true
-  requires: ">=2.20.0"
+  requires: ">=2.26.0"
+  pluginDependencies:
+    # 選用：安裝 Halo MCP Server 外掛時，自動提供系列文 MCP 工具
+    mcp-server?: ">=1.3.0 & <2.0.0"
   author:
     name: Dogbone0714
     website: https://github.com/Dogbone0714
